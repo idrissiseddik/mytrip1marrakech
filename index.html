@@ -1,0 +1,591 @@
+<!DOCTYPE html>
+<html lang="fr" dir="ltr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
+  <title>MyTrip1 Marrakech</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+  <style>
+    :root{--primary:#0d6e6e;--primary-dark:#0a4b5e;--accent:#25a03b;--bg-light:#f4f9fc;--text-dark:#1a2e3f;--danger:#dc3545;--orange:#e67e22;--orange-bg:#fef5ec;--orange-border:#f5c98a;--green-bg:#eafaf1;--green-border:#82e0aa;--green-badge:#27ae60;--nav-height:70px;--footer-height:60px}
+    *{box-sizing:border-box;margin:0;padding:0;outline:none}body{background:var(--bg-light);font-family:'Segoe UI',Roboto,sans-serif;min-height:100vh;color:var(--text-dark);padding-bottom:calc(var(--nav-height) + var(--footer-height) + 20px)}
+    html[dir="rtl"] .input-icon-wrap i{left:auto;right:16px}html[dir="rtl"] .input-icon-wrap input{padding-left:16px;padding-right:44px}html[dir="rtl"] .route-arrow{transform:rotate(180deg)}html[dir="rtl"] .ms-1{margin-left:0!important;margin-right:.25rem!important}html[dir="rtl"] .me-1,html[dir="rtl"] .me-2{margin-right:0!important;margin-left:.25rem!important}
+    .landing-container{max-width:450px;margin:0 auto;padding:20px;min-height:100vh;display:flex;flex-direction:column;justify-content:center}.brand-header{text-align:center;margin-bottom:30px}.brand-icon{font-size:3rem;color:#fff;background:var(--primary);width:80px;height:80px;line-height:80px;border-radius:50%;margin:0 auto 15px;box-shadow:0 8px 20px rgba(13,110,110,.3);animation:pulseIcon 3s infinite ease-in-out}@keyframes pulseIcon{0%,100%{transform:scale(1)}50%{transform:scale(1.05)}}.brand-header h1{color:var(--primary-dark);font-weight:700;font-size:1.8rem}.brand-header p{color:#5b7a8f;font-size:.95rem}
+    .card-auth{background:#fff;border-radius:24px;padding:30px 24px;box-shadow:0 10px 40px rgba(0,50,70,.08);border:1px solid #e6eef5}.form-control,.form-select,textarea.form-control{border-radius:16px;border:1px solid #d4e0e8;padding:12px 16px;background:#fafdfe;font-size:.95rem;transition:.2s}.form-control:focus,.form-select:focus,textarea.form-control:focus{border-color:var(--primary);box-shadow:0 0 0 3px rgba(13,110,110,.1)}.form-control.locked-phone{background:#e9ecef;color:#495057;cursor:not-allowed;border-color:#ced4da;font-weight:600}
+    .custom-location-input{display:none;margin-top:6px;animation:fadeIn .3s ease}.custom-location-input.show{display:block}@keyframes fadeIn{from{opacity:0;transform:translateY(-5px)}to{opacity:1;transform:translateY(0)}}.input-icon-wrap{position:relative}.input-icon-wrap i{position:absolute;left:16px;top:50%;transform:translateY(-50%);color:#718f9e;z-index:5}.input-icon-wrap input{padding-left:44px;width:100%}
+    .btn-main{background:linear-gradient(145deg,var(--primary),var(--primary-dark));border:none;padding:14px;border-radius:60px;color:#fff;font-weight:600;width:100%;transition:.2s;font-size:1rem}.btn-main:hover{transform:scale(.98);opacity:.95;color:#fff}.switch-link{color:var(--primary);font-weight:600;cursor:pointer;text-decoration:none}
+    .lang-switch{position:absolute;top:20px;right:20px;z-index:100;background:#fff;border-radius:30px;padding:5px 12px;box-shadow:0 2px 10px rgba(0,0,0,.1);cursor:pointer;font-size:.8rem;font-weight:700;color:var(--primary);display:flex;align-items:center;gap:5px}html[dir="rtl"] .lang-switch{right:auto;left:20px}
+    .vehicle-btn{border-radius:16px;padding:12px;font-size:.9rem;font-weight:600;border:2px solid #d4e0e8;background:#fafdfe;color:#5b7a8f;transition:.2s}.vehicle-btn.active{border-color:var(--primary);background:var(--green-bg);color:var(--primary-dark);box-shadow:0 0 0 3px rgba(13,110,110,.1)}.vehicle-btn:hover:not(.active){border-color:var(--primary);opacity:.8}
+    #appMain{display:none;max-width:600px;margin:0 auto;padding:15px}.app-header{background:linear-gradient(135deg,var(--primary),var(--primary-dark));color:#fff;padding:16px 20px;border-radius:20px;margin-bottom:20px;display:flex;align-items:center;justify-content:space-between;box-shadow:0 4px 15px rgba(13,110,110,.2)}.user-badge{font-size:.8rem;opacity:.9;display:flex;align-items:center;gap:6px}.btn-logout{background:rgba(255,255,255,.2);border:none;color:#fff;border-radius:30px;padding:5px 15px;font-size:.75rem;backdrop-filter:blur(2px)}
+    .demande-card{background:#fff;border-radius:20px;padding:20px 18px;margin-bottom:15px;border:1px solid #e6eef5;box-shadow:0 4px 15px rgba(0,50,70,.05);position:relative;transition:.3s}.demande-card.active{background:var(--green-bg);border:1px solid var(--green-border);border-left:6px solid var(--green-badge)}html[dir="rtl"] .demande-card.active{border-left:1px solid var(--green-border);border-right:6px solid var(--green-badge)}.demande-card.done{background:var(--orange-bg);border:1px solid var(--orange-border);border-left:6px solid var(--orange);opacity:.9}html[dir="rtl"] .demande-card.done{border-left:1px solid var(--orange-border);border-right:6px solid var(--orange)}.demande-card.expired{background:#fff5f5;border:1px solid #fcc;border-left:6px solid var(--danger);opacity:.9}html[dir="rtl"] .demande-card.expired{border-left:1px solid #fcc;border-right:6px solid var(--danger)}
+    .route-line{display:flex;align-items:center;justify-content:center;gap:8px;margin-bottom:10px;flex-wrap:nowrap}.route-badge{background:#e3f0f5;color:var(--primary-dark);padding:5px 14px;border-radius:50px;font-size:.8rem;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:42%;text-align:center}.demande-card.done .route-badge{background:#fdebd0;color:#a0522d}.demande-card.expired .route-badge{background:#ffebeb;color:#a71d2a}.demande-card.active .route-badge{background:#d5f5e3;color:#1e8449}.route-arrow{color:#adb5bd;font-size:.9rem;flex-shrink:0}
+    .time-line{display:inline-flex;align-items:center;gap:8px;margin-bottom:10px;padding:6px 16px;border-radius:12px}.time-line-wrapper{text-align:center;margin-bottom:10px}.time-line i{font-size:.85rem}.time-line span{font-size:.85rem;font-weight:600;white-space:nowrap}.time-line.active-time{background:#d5f5e3}.time-line.active-time i,.time-line.active-time span{color:#1e8449}.time-line.done-time{background:#fdebd0}.time-line.done-time i,.time-line.done-time span{color:#a0522d}.time-line.expired-time{background:#f8d7da}.time-line.expired-time i,.time-line.expired-time span{color:#721c24}
+    .status-badge-wrapper{display:flex;justify-content:center;align-items:center;gap:8px;margin-bottom:8px;flex-wrap:wrap}.badge-active{background:var(--green-badge);color:#fff;padding:3px 14px;border-radius:50px;font-size:.7rem;font-weight:700;display:inline-flex;align-items:center;gap:5px}.badge-active.urgent{background:var(--orange);animation:pulseUrgent 1.5s ease-in-out infinite}@keyframes pulseUrgent{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.8;transform:scale(1.05)}}.badge-expired{background:var(--danger);color:#fff;padding:2px 12px;border-radius:50px;font-size:.65rem;font-weight:700}.badge-done{background:var(--orange);color:#fff;padding:2px 12px;border-radius:50px;font-size:.65rem;font-weight:700}
+    .info-line{display:flex;justify-content:center;flex-wrap:wrap;gap:14px;font-size:.8rem;color:#6c757d;margin-bottom:10px}.info-line span{display:flex;align-items:center;gap:4px;white-space:nowrap}.publisher-name{font-weight:600;color:var(--primary-dark)}
+    .note-display{background:rgba(255,255,255,.6);border-left:3px solid var(--primary);padding:6px 10px;border-radius:0 8px 8px 0;font-size:.8rem;color:#495057;margin-bottom:10px;font-style:italic}html[dir="rtl"] .note-display{border-left:none;border-right:3px solid var(--primary);border-radius:8px 0 0 8px}
+    .action-buttons{display:flex;justify-content:center;align-items:center;gap:10px;padding-top:12px;border-top:1px solid rgba(0,0,0,.06);flex-wrap:wrap}.action-btn{border-radius:40px;padding:8px 18px;font-size:.85rem;text-decoration:none;display:inline-flex;align-items:center;gap:6px;transition:.2s;border:none;color:#fff;font-weight:500}.btn-call{background:var(--primary)}.btn-wa{background:var(--accent)}.action-btn.disabled{background:#ccc!important;color:#666!important;pointer-events:none;opacity:.7}
+    .owner-actions{display:flex;gap:6px;margin-left:auto}html[dir="rtl"] .owner-actions{margin-left:0;margin-right:auto}.btn-owner-done{background:var(--orange);color:#fff;border:none;border-radius:30px;padding:6px 12px;font-size:.75rem;cursor:pointer;transition:.2s;display:inline-flex;align-items:center;gap:4px}.btn-owner-done:hover{background:#cf6d17}.btn-owner-del{background:transparent;color:var(--danger);border:1px solid var(--danger);border-radius:30px;padding:6px 12px;font-size:.75rem;cursor:pointer;transition:.2s;display:inline-flex;align-items:center;gap:4px}.btn-owner-del:hover{background:var(--danger);color:#fff}.btn-del-admin{background:none;border:none;color:var(--danger);font-size:1.1rem;padding:5px 10px;cursor:pointer}
+    .char-counter{font-size:.7rem;text-align:right;color:#718f9e;margin-top:2px}.char-counter.warning{color:#e67e22}.char-counter.danger{color:var(--danger);font-weight:700}
+    .bottom-nav{position:fixed;bottom:var(--footer-height);left:0;right:0;background:#fff;border-top:1px solid #dee9f0;display:none;justify-content:space-around;padding:8px 0 12px;z-index:1000;box-shadow:0 -2px 15px rgba(0,0,0,.05);height:var(--nav-height)}.nav-item{display:flex;flex-direction:column;align-items:center;font-size:.7rem;color:#5b7a8f;background:none;border:none;padding:4px 12px;border-radius:20px;transition:.2s}.nav-item i{font-size:1.4rem;margin-bottom:3px}.nav-item.active{color:var(--primary);background:#e6f3f0;font-weight:600}
+    .app-footer{position:fixed;bottom:0;left:0;width:100%;height:var(--footer-height);background:#fff;border-top:1px solid #eee;display:flex;flex-direction:row;align-items:center;justify-content:space-between;padding:0 15px;font-size:.7rem;color:#5b7a8f;z-index:999}.footer-brand{color:var(--primary-dark);font-weight:700;font-size:.75rem;line-height:1.2}.btn-complaint{background:transparent;border:1px solid var(--danger);color:var(--danger);border-radius:30px;padding:4px 12px;font-size:.7rem;font-weight:600;display:flex;align-items:center;gap:5px;cursor:pointer;transition:.2s}.btn-complaint:hover{background:var(--danger);color:#fff}
+    .modal-reclamation{display:none;position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,.5);z-index:2000;align-items:center;justify-content:center;padding:20px}.modal-reclamation.show{display:flex}.modal-content-rec{background:#fff;border-radius:24px;padding:25px;width:100%;max-width:400px;box-shadow:0 20px 60px rgba(0,0,0,.2);animation:slideUp .3s ease}@keyframes slideUp{from{transform:translateY(50px);opacity:0}to{transform:translateY(0);opacity:1}}
+    .admin-tabs{display:flex;gap:10px;margin-bottom:15px;overflow-x:auto;padding-bottom:5px}.admin-tab{padding:8px 16px;border-radius:30px;border:1px solid #d4e0e8;background:#fff;font-size:.85rem;white-space:nowrap;cursor:pointer}.admin-tab.active{background:var(--primary);color:#fff;border-color:var(--primary)}.user-list-item{display:flex;justify-content:space-between;align-items:center;padding:12px;background:#fff;border-radius:12px;margin-bottom:8px;border:1px solid #e6eef5;font-size:.9rem;transition:.2s}.user-list-item.blocked{background:#fff0f0;border-color:#ffc9c9;opacity:.8}.status-badge{font-size:.65rem;padding:2px 8px;border-radius:10px;font-weight:700}.status-active-user{background:#d1e7dd;color:#0f5132}.status-banned{background:#f8d7da;color:#842029}
+    .swal2-loading-car{animation:driveCar 1.5s infinite ease-in-out}@keyframes driveCar{0%{transform:translateX(-10px) rotate(-2deg)}50%{transform:translateX(10px) rotate(2deg)}100%{transform:translateX(-10px) rotate(-2deg)}}
+
+    /* MODAL FILTRES AVANCÉS */
+    .modal-filters{display:none;position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,.5);z-index:2000;align-items:flex-end;justify-content:center}
+    .modal-filters.show{display:flex}
+    .modal-filters-content{background:#fff;border-radius:24px 24px 0 0;padding:25px 20px 35px;width:100%;max-width:600px;max-height:85vh;overflow-y:auto;animation:slideUp .3s ease}
+    .filter-group{margin-bottom:16px}
+    .filter-group label{font-size:.8rem;font-weight:700;color:var(--primary-dark);margin-bottom:6px;display:block}
+    .filter-chips{display:flex;flex-wrap:wrap;gap:8px}
+    .filter-chip{padding:8px 16px;border-radius:30px;border:2px solid #d4e0e8;background:#fafdfe;color:#5b7a8f;font-size:.8rem;font-weight:600;cursor:pointer;transition:.2s;user-select:none}
+    .filter-chip.active{border-color:var(--primary);background:var(--green-bg);color:var(--primary-dark)}
+    .filter-chip:hover:not(.active){border-color:var(--primary);opacity:.8}
+    .btn-filter-apply{background:linear-gradient(145deg,var(--primary),var(--primary-dark));border:none;padding:14px;border-radius:60px;color:#fff;font-weight:600;width:100%;font-size:1rem;margin-top:10px}
+    .btn-filter-reset{background:transparent;border:1px solid #d4e0e8;padding:10px;border-radius:60px;color:#5b7a8f;font-weight:600;width:100%;font-size:.85rem;margin-top:8px}
+    .active-filters-bar{display:none;flex-wrap:wrap;gap:6px;margin-bottom:12px}
+    .active-filters-bar.show{display:flex}
+    .active-filter-tag{background:var(--primary);color:#fff;padding:4px 12px;border-radius:20px;font-size:.7rem;font-weight:600;display:inline-flex;align-items:center;gap:4px;cursor:pointer}
+    .active-filter-tag i{font-size:.6rem}
+
+    @media(max-width:576px){.brand-icon{width:60px;height:60px;line-height:60px;font-size:2.2rem}.brand-header h1{font-size:1.5rem}.route-badge{font-size:.7rem;padding:4px 10px;max-width:40%}.action-btn{padding:7px 14px;font-size:.8rem}}
+  </style>
+</head>
+<body>
+
+<div class="lang-switch" onclick="toggleLang()"><i class="fas fa-language"></i> <span id="langLabel">AR</span></div>
+
+<!-- AUTH -->
+<div id="authPage" class="landing-container" style="display:none;">
+  <div class="brand-header">
+    <div class="brand-icon"><i class="fas fa-route"></i></div>
+    <h1 data-i18n="appName">MyTrip1 Marrakech</h1>
+    <p data-i18n="appSlogan">Votre plateforme de transport à Marrakech</p>
+  </div>
+  <div class="card-auth">
+    <div id="loginForm">
+      <h5 class="mb-3"><i class="fas fa-sign-in-alt me-2" style="color:var(--primary)"></i><span data-i18n="loginTitle">Connexion</span></h5>
+      <form onsubmit="return handleLogin(event)">
+        <div class="mb-3"><label class="form-label small fw-bold" data-i18n="phone">Téléphone</label><div class="input-icon-wrap"><i class="fas fa-phone-alt"></i><input type="tel" id="loginPhone" class="form-control" placeholder="06 xx xx xx xx" required pattern="[0-9]{10}"></div></div>
+        <div class="mb-3"><label class="form-label small fw-bold" data-i18n="password">Mot de passe</label><div class="input-icon-wrap"><i class="fas fa-lock"></i><input type="password" id="loginPass" class="form-control" required></div></div>
+        <button type="submit" class="btn-main"><i class="fas fa-arrow-right me-2"></i><span data-i18n="btnLogin">Se connecter</span></button>
+      </form>
+      <div class="text-center mt-3"><span class="text-muted small" data-i18n="noAccount">Pas encore de compte ?</span><span class="switch-link ms-1" onclick="toggleAuth('register')" data-i18n="btnRegister">S'inscrire</span></div>
+    </div>
+    <div id="registerForm" style="display:none;">
+      <h5 class="mb-3"><i class="fas fa-user-plus me-2" style="color:var(--primary)"></i><span data-i18n="registerTitle">Inscription</span></h5>
+      <form onsubmit="return handleRegister(event)">
+        <div class="mb-3"><label class="form-label small fw-bold" data-i18n="fullName">Nom complet</label><div class="input-icon-wrap"><i class="fas fa-user"></i><input type="text" id="regName" class="form-control" required></div></div>
+        <div class="mb-3"><label class="form-label small fw-bold" data-i18n="phone">Téléphone</label><div class="input-icon-wrap"><i class="fas fa-phone-alt"></i><input type="tel" id="regPhone" class="form-control" placeholder="06..." required pattern="[0-9]{10}"></div></div>
+        <div class="mb-3"><label class="form-label small fw-bold" data-i18n="password">Mot de passe</label><div class="input-icon-wrap"><i class="fas fa-key"></i><input type="password" id="regPass" class="form-control" minlength="6" required></div></div>
+        <button type="submit" class="btn-main"><i class="fas fa-check me-2"></i><span data-i18n="btnRegister">S'inscrire</span></button>
+      </form>
+      <div class="text-center mt-3"><span class="text-muted small" data-i18n="hasAccount">Déjà inscrit ?</span><span class="switch-link ms-1" onclick="toggleAuth('login')" data-i18n="btnLogin">Se connecter</span></div>
+    </div>
+  </div>
+</div>
+
+<!-- MAIN APP -->
+<div id="appMain">
+  <div class="app-header">
+    <div><div class="fw-bold fs-5"><i class="fas fa-route me-2"></i><span data-i18n="appName">MyTrip1 Marrakech</span></div><div class="user-badge"><i class="fas fa-user-circle"></i><span id="dispName">User</span><span class="badge bg-light text-dark ms-1" id="dispPhone">06...</span></div></div>
+    <button class="btn-logout" onclick="logout()"><i class="fas fa-sign-out-alt"></i></button>
+  </div>
+
+  <!-- PUBLISH -->
+  <div id="sectionPublish">
+    <div class="demande-card">
+      <h5 class="mb-3 text-center"><i class="fas fa-plus-circle text-success me-2"></i><span data-i18n="newDemand">Nouvelle demande</span></h5>
+      <form onsubmit="return submitDemande(event)">
+        <div class="row g-3">
+          <div class="col-12 mb-2">
+            <label class="form-label small fw-bold" data-i18n="vehicleType">Type de véhicule</label>
+            <div class="d-flex gap-2">
+              <button type="button" class="btn flex-fill vehicle-btn active" id="btnCar" onclick="selectVehicle('car')"><i class="fas fa-car-side me-1"></i> <span data-i18n="car">Voiture</span></button>
+              <button type="button" class="btn flex-fill vehicle-btn" id="btnMoto" onclick="selectVehicle('moto')"><i class="fas fa-motorcycle me-1"></i> <span data-i18n="moto">Moto</span></button>
+            </div>
+            <input type="hidden" id="vehicleType" value="car">
+          </div>
+          <div class="col-6"><label class="form-label small" data-i18n="departure">Départ</label><select id="dep" class="form-select" required onchange="toggleCustomInput('dep')"><option value="">Choisir...</option><option>Guéliz</option><option>M'Hamid</option><option>Sidi Ghanem</option><option>Daoudiat</option><option>Massira</option><option>Targa</option><option>Médina</option><option>Jamaâ El Fna</option><option>Aéroport</option><option>Bab Doukkala</option><option>Agdal</option><option>Hivernage</option><option>Ménara</option><option>Semlalia</option><option>Iziki</option><option value="__autre__">✏️ Autre...</option></select><input type="text" id="depCustom" class="form-control custom-location-input" placeholder="Précisez..." maxlength="50"></div>
+          <div class="col-6"><label class="form-label small" data-i18n="destination">Destination</label><select id="dest" class="form-select" required onchange="toggleCustomInput('dest')"><option value="">Choisir...</option><option>Guéliz</option><option>M'Hamid</option><option>Sidi Ghanem</option><option>Daoudiat</option><option>Massira</option><option>Targa</option><option>Médina</option><option>Jamaâ El Fna</option><option>Aéroport</option><option>Bab Doukkala</option><option>Agdal</option><option>Hivernage</option><option>Ménara</option><option>Semlalia</option><option>Iziki</option><option value="__autre__">✏️ Autre...</option></select><input type="text" id="destCustom" class="form-control custom-location-input" placeholder="Précisez..." maxlength="50"></div>
+          <div class="col-12"><label class="form-label small">📅 <span data-i18n="date">Date</span></label><input type="date" id="date" class="form-control" required></div>
+          <div class="col-6"><label class="form-label small">🕒 <span data-i18n="between">Entre</span></label><input type="time" id="timeStart" class="form-control" required></div>
+          <div class="col-6"><label class="form-label small">🕒 <span data-i18n="and">Et</span></label><input type="time" id="timeEnd" class="form-control" required></div>
+          <div class="col-4"><label class="form-label small">👥 <span data-i18n="persons">Pers.</span></label><input type="number" id="pax" class="form-control" min="1" max="15" value="2" required></div>
+          <div class="col-8"><label class="form-label small">📞 <span data-i18n="contact">Contact</span></label><div class="input-icon-wrap"><i class="fas fa-lock" style="color:var(--danger);font-size:.8rem"></i><input type="tel" id="contactPhone" class="form-control locked-phone" readonly tabindex="-1"></div><small class="text-muted" style="font-size:.65rem;display:block;margin-top:2px"><i class="fas fa-info-circle me-1"></i><span data-i18n="linkedAccount">Lié à votre compte</span></small></div>
+          <div class="col-12"><label class="form-label small">💬 <span data-i18n="note">Remarque</span></label><textarea id="note" class="form-control" rows="2" maxlength="250" placeholder="Bagages, enfant... (max 250)" oninput="updateCharCounter()"></textarea><div class="char-counter" id="charCounter">0 / 250</div></div>
+          <div class="col-12 mt-3"><button type="submit" class="btn-main"><i class="fas fa-paper-plane me-2"></i><span data-i18n="btnPublish">Publier</span></button></div>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- LIST AVEC FILTRES -->
+  <div id="sectionList" style="display:none;">
+    <div class="d-flex gap-2 mb-3">
+      <div class="input-icon-wrap flex-grow-1">
+        <i class="fas fa-search"></i>
+        <input type="text" id="searchInput" class="form-control form-control-sm" placeholder="Rechercher..." oninput="renderList()">
+      </div>
+      <button class="btn-main" style="width:auto;padding:8px 16px;border-radius:16px;font-size:.85rem;" onclick="openFilters()">
+        <i class="fas fa-sliders-h"></i>
+      </button>
+    </div>
+    <div class="active-filters-bar" id="activeFiltersBar"></div>
+    <div id="listContainer"></div>
+  </div>
+
+  <!-- ADMIN -->
+  <div id="sectionAdmin" style="display:none;">
+    <div class="admin-tabs">
+      <button class="admin-tab active" onclick="switchAdminTab('posts')"><i class="fas fa-list me-1"></i><span data-i18n="demands">Demandes</span></button>
+      <button class="admin-tab" onclick="switchAdminTab('users')"><i class="fas fa-users-cog me-1"></i><span data-i18n="users">Utilisateurs</span></button>
+    </div>
+    <div id="adminPosts"><div class="alert alert-danger small py-2"><i class="fas fa-exclamation-triangle me-1"></i>Mode Super Admin: Contrôle total.</div><div id="adminListContainer"></div></div>
+    <div id="adminUsers" style="display:none;">
+      <div class="demande-card mb-3 border-primary">
+        <h6 class="mb-2"><i class="fas fa-user-edit me-1 text-primary"></i><span data-i18n="manageUser">Gestion Utilisateur</span></h6>
+        <form onsubmit="return adminSaveUser(event)">
+          <input type="hidden" id="editUserOldPhone">
+          <div class="mb-2"><input type="text" id="adminUserName" class="form-control form-control-sm" placeholder="Nom complet" required></div>
+          <div class="mb-2"><input type="tel" id="adminUserPhone" class="form-control form-control-sm" placeholder="Téléphone (06...)" required pattern="[0-9]{10}"></div>
+          <div class="mb-2"><input type="password" id="adminUserPass" class="form-control form-control-sm" placeholder="Mot de passe (vide = garder actuel)"></div>
+          <div class="d-flex gap-2"><button type="submit" class="btn-main btn-sm flex-grow-1" style="padding:8px;font-size:.85rem"><i class="fas fa-save me-1"></i>Enregistrer</button><button type="button" class="btn btn-outline-secondary btn-sm" onclick="resetUserForm()" style="border-radius:30px">Reset</button></div>
+        </form>
+      </div>
+      <div id="usersListContainer"></div>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL RECLAMATION -->
+<div class="modal-reclamation" id="reclamationModal">
+  <div class="modal-content-rec">
+    <div class="d-flex justify-content-between align-items-center mb-3"><h5 class="m-0" style="color:var(--danger)"><i class="fas fa-exclamation-triangle me-2"></i><span data-i18n="complaint">Réclamation</span></h5><button onclick="closeReclamation()" style="background:none;border:none;font-size:1.5rem;color:#999">&times;</button></div>
+    <p class="small text-muted mb-3" data-i18n="complaintDesc">Décrivez votre problème. Envoyé via WhatsApp à l'admin.</p>
+    <form onsubmit="return sendReclamation(event)">
+      <div class="mb-3"><label class="form-label small fw-bold" data-i18n="yourName">Votre Nom</label><input type="text" id="recName" class="form-control" required></div>
+      <div class="mb-3"><label class="form-label small fw-bold" data-i18n="yourPhone">Votre Téléphone</label><input type="tel" id="recPhone" class="form-control" required pattern="[0-9]{10}"></div>
+      <div class="mb-3"><label class="form-label small fw-bold" data-i18n="message">Message</label><textarea id="recMessage" class="form-control" rows="4" required></textarea></div>
+      <button type="submit" class="btn-main" style="background:linear-gradient(145deg,#25a03b,#1e8230)"><i class="fab fa-whatsapp me-2"></i><span data-i18n="btnSendComplaint">Envoyer</span></button>
+    </form>
+  </div>
+</div>
+
+<!-- MODAL FILTRES AVANCÉS -->
+<div class="modal-filters" id="filtersModal">
+  <div class="modal-filters-content">
+    <div class="d-flex justify-content-between align-items-center mb-3">
+      <h5 class="m-0" style="color:var(--primary-dark)"><i class="fas fa-filter me-2"></i><span data-i18n="filtersTitle">Filtres avancés</span></h5>
+      <button onclick="closeFilters()" style="background:none;border:none;font-size:1.5rem;color:#999">&times;</button>
+    </div>
+    <div class="filter-group">
+      <label data-i18n="filterStatus">État de la demande</label>
+      <div class="filter-chips" id="filterStatusChips">
+        <div class="filter-chip active" data-value="all" onclick="toggleFilterChip('status','all')" data-i18n="filterAll">Toutes</div>
+        <div class="filter-chip" data-value="active" onclick="toggleFilterChip('status','active')" data-i18n="filterActive">Actives</div>
+        <div class="filter-chip" data-value="done" onclick="toggleFilterChip('status','done')" data-i18n="filterDone">Faites</div>
+        <div class="filter-chip" data-value="expired" onclick="toggleFilterChip('status','expired')" data-i18n="filterExpired">Expirées</div>
+      </div>
+    </div>
+    <div class="filter-group">
+      <label data-i18n="filterDeparture">Point de départ</label>
+      <select id="filterDepart" class="form-select form-select-sm" style="border-radius:12px;">
+        <option value="" data-i18n="filterAnyDepart">Tous les départs</option>
+        <option>Guéliz</option><option>M'Hamid</option><option>Sidi Ghanem</option><option>Daoudiat</option><option>Massira</option><option>Targa</option><option>Médina</option><option>Jamaâ El Fna</option><option>Aéroport</option><option>Bab Doukkala</option><option>Agdal</option><option>Hivernage</option><option>Ménara</option><option>Semlalia</option><option>Iziki</option>
+      </select>
+    </div>
+    <div class="filter-group">
+      <label data-i18n="filterDestination">Destination</label>
+      <select id="filterDest" class="form-select form-select-sm" style="border-radius:12px;">
+        <option value="" data-i18n="filterAnyDest">Toutes les destinations</option>
+        <option>Guéliz</option><option>M'Hamid</option><option>Sidi Ghanem</option><option>Daoudiat</option><option>Massira</option><option>Targa</option><option>Médina</option><option>Jamaâ El Fna</option><option>Aéroport</option><option>Bab Doukkala</option><option>Agdal</option><option>Hivernage</option><option>Ménara</option><option>Semlalia</option><option>Iziki</option>
+      </select>
+    </div>
+    <div class="filter-group">
+      <label data-i18n="filterTimeRange">Intervalle d'heures</label>
+      <div class="d-flex gap-2 align-items-center">
+        <input type="time" id="filterTimeFrom" class="form-control form-control-sm" style="border-radius:12px;">
+        <span style="color:#718f9e;font-size:.8rem;">→</span>
+        <input type="time" id="filterTimeTo" class="form-control form-control-sm" style="border-radius:12px;">
+      </div>
+    </div>
+    <button class="btn-filter-apply" onclick="applyFilters()"><i class="fas fa-check me-2"></i><span data-i18n="filterApply">Appliquer les filtres</span></button>
+    <button class="btn-filter-reset" onclick="resetFilters()"><i class="fas fa-undo me-1"></i><span data-i18n="filterReset">Réinitialiser</span></button>
+  </div>
+</div>
+
+<div class="app-footer"><div class="footer-brand">MyTrip1 Marrakech<br><span style="font-weight:400;font-size:.65rem">2026 M.Seddik ELidrissi</span></div><button class="btn-complaint" onclick="openReclamation()"><i class="fas fa-exclamation-circle"></i> <span data-i18n="complaint">Réclamation</span></button></div>
+
+<nav class="bottom-nav" id="bottomNav">
+  <button class="nav-item active" id="navPub" onclick="showSection('publish')"><i class="fas fa-plus-circle"></i><span data-i18n="navPublish">Publier</span></button>
+  <button class="nav-item" id="navList" onclick="showSection('list')"><i class="fas fa-list-ul"></i><span data-i18n="navDemands">Demandes</span></button>
+  <button class="nav-item" id="navAdmin" onclick="enterAdmin()"><i class="fas fa-user-shield"></i><span>Admin</span></button>
+</nav>
+
+<script>
+// ⚠️ REMPLACEZ PAR VOTRE URL APPS SCRIPT
+const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbxdwvg7mUW8MLp7LlogwrCBX7klVH90yVdvAqxFMRsr_PeZSX8oBVw3LdeL4EzmBJX-/exec';
+const USE_LOCAL_STORAGE = false;
+const ADMIN_PASS = 'Seddik';
+const WHATSAPP_ADMIN = '212608975435';
+const MAX_NOTE_LENGTH = 250;
+
+let currentUser = null, isAdminMode = false, allDemandes = [], allUsers = [], countdownInterval = null;
+let currentLang = localStorage.getItem('taxi_lang') || 'fr';
+
+// ============ SWAL2 LOADING ANIMÉ ============
+function showLoading(msg) {
+  Swal.fire({ title: msg || 'Chargement...', html: '<i class="fas fa-car-side swal2-loading-car" style="font-size:3rem;color:var(--primary);"></i>', allowOutsideClick: false, allowEscapeKey: false, showConfirmButton: false, didOpen: () => Swal.showLoading() });
+}
+function hideLoading() { Swal.close(); }
+
+// ============ TRANSLATIONS ============
+const I18N = {
+  fr: { appName:"MyTrip1 Marrakech", appSlogan:"Votre plateforme de transport à Marrakech", loginTitle:"Connexion", phone:"Téléphone", password:"Mot de passe", btnLogin:"Se connecter", noAccount:"Pas encore de compte ?", btnRegister:"S'inscrire", registerTitle:"Inscription", fullName:"Nom complet", hasAccount:"Déjà inscrit ?", newDemand:"Nouvelle demande", vehicleType:"Type de véhicule", car:"Voiture", moto:"Moto", departure:"Départ", destination:"Destination", date:"Date", between:"Entre", and:"Et", persons:"Pers.", contact:"Contact", linkedAccount:"Lié à votre compte", note:"Remarque", btnPublish:"Publier", demands:"Demandes", users:"Utilisateurs", manageUser:"Gestion Utilisateur", complaint:"Réclamation", complaintDesc:"Décrivez votre problème. Envoyé via WhatsApp à l'admin.", yourName:"Votre Nom", yourPhone:"Votre Téléphone", message:"Message", btnSendComplaint:"Envoyer", navPublish:"Publier", navDemands:"Demandes", search:"Rechercher...", done:"Fait", expired:"Expirée", call:"Appeler", lessThan1:"Moins d'1min", loading:"Chargement...", filtersTitle:"Filtres avancés", filterStatus:"État de la demande", filterAll:"Toutes", filterActive:"Actives", filterDone:"Faites", filterExpired:"Expirées", filterDeparture:"Point de départ", filterAnyDepart:"Tous les départs", filterDestination:"Destination", filterAnyDest:"Toutes les destinations", filterTimeRange:"Intervalle d'heures", filterApply:"Appliquer les filtres", filterReset:"Réinitialiser" },
+  ar: { appName:"MyTrip1 مراكش", appSlogan:"منصتك للنقل في مراكش", loginTitle:"تسجيل الدخول", phone:"الهاتف", password:"كلمة المرور", btnLogin:"دخول", noAccount:"ما عندكش حساب ؟", btnRegister:"تسجيل", registerTitle:"إنشاء حساب", fullName:"الاسم الكامل", hasAccount:"عندك حساب ؟", newDemand:"طلب جديد", vehicleType:"نوع المركبة", car:"سيارة", moto:"دراجة نارية", departure:"الانطلاق", destination:"الوجهة", date:"التاريخ", between:"من", and:"إلى", persons:"أشخاص", contact:"الاتصال", linkedAccount:"مرتبط بحسابك", note:"ملاحظة", btnPublish:"نشر", demands:"الطلبات", users:"المستخدمين", manageUser:"إدارة المستخدمين", complaint:"شكاية", complaintDesc:"وصف المشكل ديالك. غادي يتوصل بيه الأدمن عبر واتساب.", yourName:"اسمك", yourPhone:"رقم هاتفك", message:"الرسالة", btnSendComplaint:"إرسال", navPublish:"نشر", navDemands:"الطلبات", search:"بحث...", done:"تم", expired:"منتهي", call:"اتصال", lessThan1:"أقل من دقيقة", loading:"جاري التحميل...", filtersTitle:"تصفية متقدمة", filterStatus:"حالة الطلب", filterAll:"الكل", filterActive:"نشطة", filterDone:"منجزة", filterExpired:"منتهية", filterDeparture:"نقطة الانطلاق", filterAnyDepart:"كل نقاط الانطلاق", filterDestination:"الوجهة", filterAnyDest:"كل الوجهات", filterTimeRange:"الفترة الزمنية", filterApply:"تطبيق الفلاتر", filterReset:"إعادة تعيين" }
+};
+function applyLang(l) {
+  currentLang = l; localStorage.setItem('taxi_lang', l);
+  document.documentElement.dir = l === 'ar' ? 'rtl' : 'ltr'; document.documentElement.lang = l;
+  document.getElementById('langLabel').textContent = l === 'fr' ? 'AR' : 'FR';
+  document.querySelectorAll('[data-i18n]').forEach(el => { const k = el.getAttribute('data-i18n'); if (I18N[l][k]) el.textContent = I18N[l][k]; });
+  const s = document.getElementById('searchInput'); if (s && I18N[l].search) s.placeholder = I18N[l].search;
+  updateActiveFiltersBar();
+}
+function toggleLang() { applyLang(currentLang === 'fr' ? 'ar' : 'fr'); }
+
+// ============ DATA LAYER ============
+async function dbGetUsers() {
+  if (USE_LOCAL_STORAGE) return JSON.parse(localStorage.getItem('taxi_users') || '[]');
+  try { const r = await fetch(`${SCRIPT_URL}?action=getUsers`); if (!r.ok) throw new Error(`HTTP ${r.status}`); const d = await r.json(); return Array.isArray(d) ? d : []; } catch(e) { console.error(e); return []; }
+}
+async function dbSaveUsers(users) {
+  if (!Array.isArray(users)) return;
+  if (USE_LOCAL_STORAGE) { localStorage.setItem('taxi_users', JSON.stringify(users)); allUsers = users; return; }
+  try { await fetch(SCRIPT_URL, { method:'POST', mode:'no-cors', headers:{'Content-Type':'text/plain;charset=utf-8'}, body:JSON.stringify({action:'saveUsers',data:users}) }); allUsers = users; } catch(e) { console.error(e); }
+}
+async function dbGetDemandes() {
+  if (USE_LOCAL_STORAGE) return JSON.parse(localStorage.getItem('taxi_demandes') || '[]');
+  try { const r = await fetch(`${SCRIPT_URL}?action=getDemandes`); if (!r.ok) throw new Error(`HTTP ${r.status}`); const d = await r.json(); return Array.isArray(d) ? d : []; } catch(e) { console.error(e); return []; }
+}
+async function dbSaveDemandes(demandes) {
+  if (!Array.isArray(demandes)) return;
+  if (USE_LOCAL_STORAGE) { localStorage.setItem('taxi_demandes', JSON.stringify(demandes)); allDemandes = demandes; return; }
+  try { await fetch(SCRIPT_URL, { method:'POST', mode:'no-cors', headers:{'Content-Type':'text/plain;charset=utf-8'}, body:JSON.stringify({action:'saveDemandes',data:demandes}) }); allDemandes = demandes; } catch(e) { console.error(e); }
+}
+
+// ============ RESYNC UTILISATEUR ============
+async function resyncCurrentUser() {
+  try {
+    if (!currentUser) return;
+    const cp = String(currentUser.phone || '').replace(/[^0-9]/g, '');
+    const freshUsers = await dbGetUsers();
+    const freshUser = freshUsers.find(u => String(u.phone || '').replace(/[^0-9]/g, '') === cp && !u.blocked);
+    if (freshUser) { currentUser = freshUser; allUsers = freshUsers; sessionStorage.setItem('taxi_session', JSON.stringify(freshUser)); }
+  } catch(e) { console.warn('Resync failed:', e); }
+}
+
+// ============ UI HELPERS ============
+function selectVehicle(t) { document.getElementById('vehicleType').value = t; document.getElementById('btnCar').classList.toggle('active', t === 'car'); document.getElementById('btnMoto').classList.toggle('active', t === 'moto'); }
+function toggleCustomInput(id) { const s = document.getElementById(id), c = document.getElementById(id + 'Custom'); if (s.value === '__autre__') { c.classList.add('show'); c.required = true; c.focus(); } else { c.classList.remove('show'); c.required = false; c.value = ''; } }
+function getLocationValue(id) { const s = document.getElementById(id), c = document.getElementById(id + 'Custom'); return s.value === '__autre__' ? c.value.trim() : s.value; }
+function updateCharCounter() { const t = document.getElementById('note'), c = document.getElementById('charCounter'), l = t.value.length; c.textContent = `${l}/${MAX_NOTE_LENGTH}`; c.classList.remove('warning', 'danger'); if (l >= MAX_NOTE_LENGTH) c.classList.add('danger'); else if (l >= MAX_NOTE_LENGTH * .8) c.classList.add('warning'); }
+
+// ============ DATE/TIME HELPERS ============
+function checkExpired(dateStr, timeStr) {
+  try { if (!dateStr || !timeStr) return false; const d = String(dateStr).trim(), t = String(timeStr).substring(0, 5); if (!/^\d{4}-\d{2}-\d{2}$/.test(d)) return false; return new Date() > new Date(`${d}T${t}`); } catch(e) { return false; }
+}
+function getExpiryTs(dateStr, timeStr) {
+  try { if (!dateStr || !timeStr) return 0; const d = String(dateStr).trim(), t = String(timeStr).substring(0, 5); if (!/^\d{4}-\d{2}-\d{2}$/.test(d)) return 0; return new Date(`${d}T${t}`).getTime(); } catch(e) { return 0; }
+}
+
+// ============ COUNTDOWN ============
+function formatCountdown(ms) { if (ms <= 0) return null; const m = Math.floor(ms / 60000), h = Math.floor(m / 60), mn = m % 60; if (h > 0) return `${h}h ${mn}min`; if (mn > 0) return `${mn}min`; return I18N[currentLang].lessThan1; }
+function updateAllCountdowns() { const now = Date.now(); let rr = false; document.querySelectorAll('[data-countdown]').forEach(el => { const exp = parseInt(el.dataset.countdown), rem = exp - now; if (rem <= 0) { rr = true; return; } el.innerHTML = `<i class="fas fa-stopwatch"></i> ${formatCountdown(rem)}`; el.className = `badge-active ${rem < 1800000 ? 'urgent' : ''}`; }); if (rr) renderList(); }
+function startCountdownTimer() { if (countdownInterval) clearInterval(countdownInterval); countdownInterval = setInterval(updateAllCountdowns, 30000); }
+function stopCountdownTimer() { if (countdownInterval) { clearInterval(countdownInterval); countdownInterval = null; } }
+
+// ============ FILTRES AVANCÉS ============
+let activeFilters = { status: 'all', depart: '', dest: '', timeFrom: '', timeTo: '' };
+
+function openFilters() { document.getElementById('filtersModal').classList.add('show'); }
+function closeFilters() { document.getElementById('filtersModal').classList.remove('show'); }
+document.getElementById('filtersModal')?.addEventListener('click', function(e) { if (e.target === this) closeFilters(); });
+
+function toggleFilterChip(group, value) {
+  const container = document.getElementById('filterStatusChips');
+  container.querySelectorAll('.filter-chip').forEach(c => c.classList.remove('active'));
+  container.querySelector(`[data-value="${value}"]`).classList.add('active');
+}
+
+function applyFilters() {
+  activeFilters.status = document.querySelector('#filterStatusChips .filter-chip.active')?.dataset.value || 'all';
+  activeFilters.depart = document.getElementById('filterDepart').value;
+  activeFilters.dest = document.getElementById('filterDest').value;
+  activeFilters.timeFrom = document.getElementById('filterTimeFrom').value;
+  activeFilters.timeTo = document.getElementById('filterTimeTo').value;
+  closeFilters();
+  renderList();
+  updateActiveFiltersBar();
+}
+
+function resetFilters() {
+  activeFilters = { status: 'all', depart: '', dest: '', timeFrom: '', timeTo: '' };
+  document.querySelectorAll('#filterStatusChips .filter-chip').forEach(c => c.classList.remove('active'));
+  document.querySelector('#filterStatusChips [data-value="all"]').classList.add('active');
+  document.getElementById('filterDepart').value = '';
+  document.getElementById('filterDest').value = '';
+  document.getElementById('filterTimeFrom').value = '';
+  document.getElementById('filterTimeTo').value = '';
+  closeFilters();
+  renderList();
+  updateActiveFiltersBar();
+}
+
+function removeFilter(key) {
+  if (key === 'status') { activeFilters.status = 'all'; document.querySelectorAll('#filterStatusChips .filter-chip').forEach(c => c.classList.remove('active')); document.querySelector('#filterStatusChips [data-value="all"]')?.classList.add('active'); }
+  else if (key === 'depart') { activeFilters.depart = ''; document.getElementById('filterDepart').value = ''; }
+  else if (key === 'dest') { activeFilters.dest = ''; document.getElementById('filterDest').value = ''; }
+  else if (key === 'time') { activeFilters.timeFrom = ''; activeFilters.timeTo = ''; document.getElementById('filterTimeFrom').value = ''; document.getElementById('filterTimeTo').value = ''; }
+  renderList();
+  updateActiveFiltersBar();
+}
+
+function updateActiveFiltersBar() {
+  const bar = document.getElementById('activeFiltersBar');
+  if (!bar) return;
+  let tags = '';
+  const labels = { active: I18N[currentLang].filterActive || 'Actives', done: I18N[currentLang].filterDone || 'Faites', expired: I18N[currentLang].filterExpired || 'Expirées' };
+  if (activeFilters.status !== 'all') tags += `<span class="active-filter-tag" onclick="removeFilter('status')">${labels[activeFilters.status] || activeFilters.status} <i class="fas fa-times"></i></span>`;
+  if (activeFilters.depart) tags += `<span class="active-filter-tag" onclick="removeFilter('depart')">📍 ${activeFilters.depart} <i class="fas fa-times"></i></span>`;
+  if (activeFilters.dest) tags += `<span class="active-filter-tag" onclick="removeFilter('dest')">🏁 ${activeFilters.dest} <i class="fas fa-times"></i></span>`;
+  if (activeFilters.timeFrom || activeFilters.timeTo) tags += `<span class="active-filter-tag" onclick="removeFilter('time')">🕒 ${activeFilters.timeFrom || '00:00'} → ${activeFilters.timeTo || '23:59'} <i class="fas fa-times"></i></span>`;
+  bar.innerHTML = tags;
+  bar.classList.toggle('show', tags.length > 0);
+}
+
+// ============ RECLAMATION ============
+function openReclamation() { if (currentUser) { document.getElementById('recName').value = currentUser.name || ''; document.getElementById('recPhone').value = currentUser.phone || ''; } document.getElementById('reclamationModal').classList.add('show'); }
+function closeReclamation() { document.getElementById('reclamationModal').classList.remove('show'); }
+function sendReclamation(e) { e.preventDefault(); const n = document.getElementById('recName').value.trim(), p = document.getElementById('recPhone').value.trim(), m = document.getElementById('recMessage').value.trim(); if (!n || !p || !m) { Swal.fire({ icon: 'warning', title: 'Champs requis' }); return false; } window.open(`https://wa.me/${WHATSAPP_ADMIN}?text=${encodeURIComponent(`🚨 RÉCLAMATION\n👤 ${n}\n📞 ${p}\n💬 ${m}`)}`, '_blank'); closeReclamation(); document.getElementById('recMessage').value = ''; Swal.fire({ icon: 'success', timer: 2000, showConfirmButton: false }); return false; }
+document.getElementById('reclamationModal').addEventListener('click', function(e) { if (e.target === this) closeReclamation(); });
+
+// ============ AUTH ============
+function toggleAuth(v) { document.getElementById('loginForm').style.display = v === 'login' ? 'block' : 'none'; document.getElementById('registerForm').style.display = v === 'register' ? 'block' : 'none'; }
+
+async function handleLogin(e) {
+  e.preventDefault(); showLoading(I18N[currentLang].loading);
+  const ph = document.getElementById('loginPhone').value.trim();
+  const pw = document.getElementById('loginPass').value;
+  const users = await dbGetUsers(); hideLoading();
+  const u = users.find(x => x.phone === ph && x.password === pw);
+  if (!u) { Swal.fire({ icon: 'error', title: 'Erreur', text: 'Identifiants incorrects.' }); return false; }
+  if (u.blocked) { Swal.fire({ icon: 'warning', title: 'Compte Bloqué' }); return false; }
+  currentUser = u; allUsers = users;
+  sessionStorage.setItem('taxi_session', JSON.stringify(u)); enterApp(); return false;
+}
+
+async function handleRegister(e) {
+  e.preventDefault();
+  const name = document.getElementById('regName').value.trim();
+  const phone = document.getElementById('regPhone').value.trim();
+  const pass = document.getElementById('regPass').value;
+  if (phone.length !== 10 || !phone.startsWith('0')) { Swal.fire({ icon: 'warning', title: 'Numéro invalide' }); return false; }
+  showLoading(I18N[currentLang].loading);
+  let users = await dbGetUsers(); hideLoading();
+  if (users.find(u => u.phone === phone)) { Swal.fire({ icon: 'error', title: 'Ce numéro est déjà inscrit' }); return false; }
+  users.push({ name, phone, password: pass, role: 'user', blocked: false });
+  showLoading(I18N[currentLang].loading); await dbSaveUsers(users); hideLoading();
+  Swal.fire({ icon: 'success', title: 'Inscription réussie !', timer: 1500, showConfirmButton: false });
+  toggleAuth('login'); document.getElementById('loginPhone').value = phone; return false;
+}
+
+function logout() { sessionStorage.removeItem('taxi_session'); location.reload(); }
+
+// ============ APP LOGIC ============
+function enterApp() {
+  document.getElementById('authPage').style.display = 'none';
+  document.getElementById('appMain').style.display = 'block';
+  document.getElementById('bottomNav').style.display = 'flex';
+  document.getElementById('dispName').textContent = currentUser.name;
+  document.getElementById('dispPhone').textContent = currentUser.phone;
+  document.getElementById('date').valueAsDate = new Date();
+  document.getElementById('contactPhone').value = currentUser.phone;
+  updateCharCounter(); loadInitialData();
+}
+function showAuthPage() { document.getElementById('appMain').style.display = 'none'; document.getElementById('bottomNav').style.display = 'none'; document.getElementById('authPage').style.display = 'flex'; stopCountdownTimer(); }
+function showSection(s) {
+  ['publish', 'list', 'admin'].forEach(x => { document.getElementById(x === 'publish' ? 'sectionPublish' : x === 'list' ? 'sectionList' : 'sectionAdmin').style.display = x === s ? 'block' : 'none'; });
+  document.querySelectorAll('.nav-item').forEach(b => b.classList.remove('active'));
+  if (s === 'publish') { document.getElementById('navPub').classList.add('active'); stopCountdownTimer(); }
+  if (s === 'list') { document.getElementById('navList').classList.add('active'); renderList(); startCountdownTimer(); }
+  if (s === 'admin') { document.getElementById('navAdmin').classList.add('active'); stopCountdownTimer(); }
+}
+async function loadInitialData() { showLoading(I18N[currentLang].loading); allDemandes = await dbGetDemandes(); allUsers = await dbGetUsers(); hideLoading(); }
+
+async function submitDemande(e) {
+  e.preventDefault();
+  const ts = document.getElementById('timeStart').value, te = document.getElementById('timeEnd').value;
+  if (ts >= te) { Swal.fire({ icon: 'warning', title: 'Heure invalide' }); return false; }
+  const dep = getLocationValue('dep'), dst = getLocationValue('dest');
+  if (!dep) { Swal.fire({ icon: 'warning', title: 'Départ requis' }); return false; }
+  if (!dst) { Swal.fire({ icon: 'warning', title: 'Destination requise' }); return false; }
+  showLoading(I18N[currentLang].loading);
+  const nd = { id: Date.now().toString(), vehicle: document.getElementById('vehicleType').value, depart: dep, dest: dst, date: document.getElementById('date').value, timeStart: ts, timeEnd: te, pax: document.getElementById('pax').value, phone: currentUser.phone, publisherName: currentUser.name, note: document.getElementById('note').value.trim().substring(0, MAX_NOTE_LENGTH), timestamp: Date.now(), owner: currentUser.phone, done: false };
+  allDemandes.unshift(nd); await dbSaveDemandes(allDemandes);
+  await resyncCurrentUser();
+  hideLoading();
+  Swal.fire({ icon: 'success', timer: 1500, showConfirmButton: false });
+  ['dep', 'dest'].forEach(x => { document.getElementById(x).value = ''; document.getElementById(x + 'Custom').value = ''; document.getElementById(x + 'Custom').classList.remove('show'); document.getElementById(x + 'Custom').required = false; });
+  document.getElementById('date').valueAsDate = new Date(); document.getElementById('timeStart').value = ''; document.getElementById('timeEnd').value = ''; document.getElementById('pax').value = '2'; document.getElementById('note').value = ''; document.getElementById('vehicleType').value = 'car'; selectVehicle('car'); updateCharCounter(); showSection('list'); return false;
+}
+
+async function markAsDone(id) {
+  if (!(await Swal.fire({ title: 'Voyage terminé ?', icon: 'question', showCancelButton: true, confirmButtonColor: '#e67e22' })).isConfirmed) return;
+  const i = allDemandes.findIndex(x => x.id === id);
+  if (i >= 0) { allDemandes[i].done = true; await dbSaveDemandes(allDemandes); await resyncCurrentUser(); renderList(); Swal.fire({ icon: 'success', timer: 1000, showConfirmButton: false }); }
+}
+
+async function deleteOwnDemande(id) {
+  if (!(await Swal.fire({ title: 'Supprimer ?', icon: 'warning', showCancelButton: true, confirmButtonColor: '#dc3545' })).isConfirmed) return;
+  allDemandes = allDemandes.filter(x => x.id !== id); await dbSaveDemandes(allDemandes); await resyncCurrentUser(); renderList(); Swal.fire({ icon: 'success', timer: 1000, showConfirmButton: false });
+}
+
+// ============ RENDER LIST AVEC FILTRES + TRI ACTIF EN PREMIER ============
+function renderList() {
+  const term = document.getElementById('searchInput').value.toLowerCase();
+
+  let filtered = allDemandes.filter(d => {
+    // Recherche texte
+    if (term && !(d.depart || '').toLowerCase().includes(term) && !(d.dest || '').toLowerCase().includes(term)) return false;
+    // Filtre état
+    const isDone = !!d.done;
+    const isExpired = !isDone && checkExpired(d.date || '', d.timeEnd || '23:59');
+    const isActive = !isDone && !isExpired;
+    if (activeFilters.status === 'active' && !isActive) return false;
+    if (activeFilters.status === 'done' && !isDone) return false;
+    if (activeFilters.status === 'expired' && !isExpired) return false;
+    // Filtre départ
+    if (activeFilters.depart && (d.depart || '') !== activeFilters.depart) return false;
+    // Filtre destination
+    if (activeFilters.dest && (d.dest || '') !== activeFilters.dest) return false;
+    // Filtre intervalle heures (chevauchement)
+    if (activeFilters.timeFrom || activeFilters.timeTo) {
+      const dStart = d.timeStart || '00:00';
+      const dEnd = d.timeEnd || '23:59';
+      const fFrom = activeFilters.timeFrom || '00:00';
+      const fTo = activeFilters.timeTo || '23:59';
+      if (dStart >= fTo || dEnd <= fFrom) return false;
+    }
+    return true;
+  });
+
+  // ✅ TRI : ACTIVES TOUJOURS EN HAUT, puis par timestamp décroissant
+  filtered.sort((a, b) => {
+    const aDone = !!a.done;
+    const aExpired = !aDone && checkExpired(a.date || '', a.timeEnd || '23:59');
+    const aActive = !aDone && !aExpired;
+    const bDone = !!b.done;
+    const bExpired = !bDone && checkExpired(b.date || '', b.timeEnd || '23:59');
+    const bActive = !bDone && !bExpired;
+    if (aActive && !bActive) return -1;
+    if (!aActive && bActive) return 1;
+    return (b.timestamp || 0) - (a.timestamp || 0);
+  });
+
+  const c = document.getElementById('listContainer');
+  if (!filtered.length) { c.innerHTML = '<div class="text-center py-4 text-muted"><i class="fas fa-inbox fa-2x mb-2"></i><br>Aucune demande trouvée</div>'; stopCountdownTimer(); return; }
+  c.innerHTML = filtered.map(d => createCardHTML(d)).join('');
+  updateAllCountdowns(); startCountdownTimer();
+}
+
+// ============ CREATE CARD HTML ROBUSTE ============
+function createCardHTML(d, isAdmin) {
+  const dateStr = d.date || '', timeStart = d.timeStart || '00:00', timeEnd = d.timeEnd || '23:59';
+  const phone = d.phone || '', owner = d.owner || '', vehicle = d.vehicle || 'car';
+  const pax = d.pax || 1, publisherName = d.publisherName || 'User', note = d.note || '', id = d.id || '';
+  const done = !!d.done;
+  const expired = !done && checkExpired(dateStr, timeEnd);
+  const active = !done && !expired, inactive = expired || done;
+  const cleanPhone = phone.replace(/[^0-9]/g, '');
+  const wa = cleanPhone.length >= 9 ? `https://wa.me/212${cleanPhone.substring(1)}` : '#';
+  const dis = inactive ? 'disabled' : '';
+  const vIcon = vehicle === 'moto' ? '<i class="fas fa-motorcycle" style="color:var(--orange);font-size:1.1rem;margin-right:6px;"></i>' : '<i class="fas fa-car-side" style="color:var(--primary);font-size:1.1rem;margin-right:6px;"></i>';
+
+  let cc = '', tc = '', sb = '';
+  if (done) { cc = 'done'; tc = 'done-time'; sb = `<div class="status-badge-wrapper"><span class="badge-done"><i class="fas fa-check-circle me-1"></i>${I18N[currentLang].done}</span></div>`; }
+  else if (expired) { cc = 'expired'; tc = 'expired-time'; sb = `<div class="status-badge-wrapper"><span class="badge-expired"><i class="fas fa-times-circle me-1"></i>${I18N[currentLang].expired}</span></div>`; }
+  else { cc = 'active'; tc = 'active-time'; const expTs = getExpiryTs(dateStr, timeEnd); const rem = expTs - Date.now(); const urg = rem < 1800000 ? 'urgent' : ''; sb = `<div class="status-badge-wrapper"><span class="badge-active ${urg}" data-countdown="${expTs}"><i class="fas fa-stopwatch"></i> ${formatCountdown(rem) || '...'}</span></div>`; }
+
+  const noteH = note ? `<div class="note-display"><i class="fas fa-comment-dots"></i>${note}</div>` : '';
+
+  // ✅ VÉRIFICATION PROPRIÉTAIRE DOUBLE-FALLBACK
+  let isOwner = false;
+  try {
+    const ownerClean = String(owner || '').replace(/[^0-9]/g, '');
+    if (currentUser) {
+      const cp = String(currentUser.phone || '').replace(/[^0-9]/g, '');
+      if (cp.length >= 9 && ownerClean.length >= 9 && cp === ownerClean) isOwner = true;
+    }
+    if (!isOwner && !isAdmin && ownerClean.length >= 9) {
+      const sessionRaw = sessionStorage.getItem('taxi_session');
+      if (sessionRaw) {
+        const sp = JSON.parse(sessionRaw);
+        const spClean = String(sp.phone || '').replace(/[^0-9]/g, '');
+        const validUser = allUsers.find(u => String(u.phone || '').replace(/[^0-9]/g, '') === spClean && !u.blocked);
+        if (validUser && spClean === ownerClean) { isOwner = true; currentUser = validUser; }
+      }
+    }
+  } catch(e) { /* silencieux */ }
+
+  let oa = '';
+  if (isOwner && !isAdmin) {
+    oa = '<div class="owner-actions">';
+    if (active) oa += `<button class="btn-owner-done" onclick="markAsDone('${id}')" title="Marquer comme fait"><i class="fas fa-check"></i> ${I18N[currentLang].done}</button>`;
+    oa += `<button class="btn-owner-del" onclick="deleteOwnDemande('${id}')" title="Supprimer"><i class="fas fa-trash"></i></button></div>`;
+  }
+  const ad = isAdmin ? `<button class="btn-del-admin" onclick="deleteDemande('${id}')" title="Supprimer"><i class="fas fa-trash-alt"></i></button>` : '';
+  const timeDisplay = `${String(timeStart).substring(0, 5)} → ${String(timeEnd).substring(0, 5)}`;
+
+  return `<div class="demande-card ${cc}">${sb}<div class="route-line">${vIcon}<span class="route-badge"><i class="fas fa-map-marker-alt me-1"></i>${d.depart || '?'}</span><i class="fas fa-long-arrow-alt-right route-arrow"></i><span class="route-badge"><i class="fas fa-flag-checkered me-1"></i>${d.dest || '?'}</span></div><div class="time-line-wrapper"><div class="time-line ${tc}"><i class="far fa-clock"></i><span>${timeDisplay}</span></div></div><div class="info-line"><span><i class="far fa-calendar-alt"></i> ${dateStr}</span><span><i class="fas fa-user-friends"></i> ${pax}</span><span class="publisher-name"><i class="fas fa-user"></i> ${publisherName}</span></div>${noteH}<div class="action-buttons"><a href="tel:${phone}" class="action-btn btn-call ${dis}"><i class="fas fa-phone-alt"></i> ${I18N[currentLang].call}</a><a href="${wa}" target="_blank" class="action-btn btn-wa ${dis}"><i class="fab fa-whatsapp"></i> WhatsApp</a>${oa}${ad}</div></div>`;
+}
+
+async function deleteDemande(id) { if (!(await Swal.fire({ title: 'Supprimer?', icon: 'warning', showCancelButton: true })).isConfirmed) return; allDemandes = allDemandes.filter(x => x.id !== id); await dbSaveDemandes(allDemandes); renderList(); renderAdminLists(); Swal.fire({ icon: 'success', timer: 1000, showConfirmButton: false }); }
+
+// ============ ADMIN ============
+function enterAdmin() { if (isAdminMode) { isAdminMode = false; document.getElementById('navAdmin').classList.remove('active'); showSection('publish'); return; } Swal.fire({ title: 'Accès Admin', input: 'password', showCancelButton: true }).then(r => { if (r.value === ADMIN_PASS) { isAdminMode = true; document.getElementById('navAdmin').classList.add('active'); showSection('admin'); renderAdminLists(); Swal.fire({ icon: 'success', timer: 1000, showConfirmButton: false }); } else if (r.isConfirmed) Swal.fire({ icon: 'error', title: 'Mot de passe incorrect' }); }); }
+function switchAdminTab(t) { document.querySelectorAll('.admin-tab').forEach(x => x.classList.remove('active')); event.currentTarget.classList.add('active'); document.getElementById('adminPosts').style.display = t === 'posts' ? 'block' : 'none'; document.getElementById('adminUsers').style.display = t === 'users' ? 'block' : 'none'; if (t === 'users') renderUsersList(); }
+function renderAdminLists() { document.getElementById('adminListContainer').innerHTML = allDemandes.map(d => createCardHTML(d, true)).join(''); }
+function renderUsersList() { document.getElementById('usersListContainer').innerHTML = allUsers.map(u => { const bl = u.blocked, sb = bl ? '<span class="status-badge status-banned">BANNI</span>' : '<span class="status-badge status-active-user">ACTIF</span>'; const bt = bl ? '<i class="fas fa-unlock"></i>' : '<i class="fas fa-ban"></i>', bc = bl ? 'btn-outline-success' : 'btn-outline-warning', ba = bl ? 'unblockUser' : 'blockUser'; return `<div class="user-list-item ${bl ? 'blocked' : ''}"><div><div class="fw-bold">${u.name} ${sb}</div><div class="small text-muted">${u.phone}</div></div><div class="d-flex gap-1"><button class="btn btn-sm btn-outline-primary" style="border-radius:20px;font-size:.7rem" onclick="editUser('${u.phone}')"><i class="fas fa-edit"></i></button><button class="btn btn-sm ${bc}" style="border-radius:20px;font-size:.7rem" onclick="${ba}('${u.phone}')">${bt}</button><button class="btn btn-sm btn-outline-danger" style="border-radius:20px;font-size:.7rem" onclick="deleteUser('${u.phone}')"><i class="fas fa-trash"></i></button></div></div>`; }).join(''); }
+function editUser(ph) { const u = allUsers.find(x => x.phone === ph); if (!u) return; document.getElementById('editUserOldPhone').value = u.phone; document.getElementById('adminUserName').value = u.name; document.getElementById('adminUserPhone').value = u.phone; document.getElementById('adminUserPass').value = ''; document.getElementById('adminUserPass').placeholder = 'Nouveau MDP (optionnel)'; }
+function resetUserForm() { ['editUserOldPhone', 'adminUserName', 'adminUserPhone', 'adminUserPass'].forEach(id => document.getElementById(id).value = ''); }
+async function adminSaveUser(e) { e.preventDefault(); showLoading(I18N[currentLang].loading); const op = document.getElementById('editUserOldPhone').value, n = document.getElementById('adminUserName').value.trim(), ph = document.getElementById('adminUserPhone').value.trim(), pw = document.getElementById('adminUserPass').value; let users = await dbGetUsers(); const i = users.findIndex(x => x.phone === op); if (i >= 0) { users[i].name = n; users[i].phone = ph; if (pw) users[i].password = pw; } else { if (!pw) { hideLoading(); Swal.fire({ icon: 'warning', title: 'MDP requis' }); return false; } users.push({ name: n, phone: ph, password: pw, role: 'user', blocked: false }); } await dbSaveUsers(users); allUsers = await dbGetUsers(); hideLoading(); resetUserForm(); renderUsersList(); Swal.fire({ icon: 'success', timer: 1000, showConfirmButton: false }); return false; }
+async function blockUser(ph) { let users = await dbGetUsers(); const u = users.find(x => x.phone === ph); if (!u) return; if ((await Swal.fire({ title: 'Bloquer?', icon: 'warning', showCancelButton: true, confirmButtonColor: '#d33' })).isConfirmed) { u.blocked = true; await dbSaveUsers(users); allUsers = await dbGetUsers(); renderUsersList(); Swal.fire('Bloqué!', '', 'success'); } }
+async function unblockUser(ph) { let users = await dbGetUsers(); const u = users.find(x => x.phone === ph); if (!u) return; u.blocked = false; await dbSaveUsers(users); allUsers = await dbGetUsers(); renderUsersList(); Swal.fire({ icon: 'success', timer: 1000, showConfirmButton: false }); }
+async function deleteUser(ph) { if ((await Swal.fire({ title: 'SUPPRIMER?', icon: 'warning', showCancelButton: true, confirmButtonColor: '#dc3545' })).isConfirmed) { let users = await dbGetUsers(); users = users.filter(x => x.phone !== ph); await dbSaveUsers(users); allUsers = await dbGetUsers(); renderUsersList(); Swal.fire('Supprimé!', '', 'success'); } }
+
+setInterval(() => { if (document.getElementById('sectionList')?.style.display === 'block') renderList(); }, 60000);
+
+// ============ INITIALISATION ============
+window.addEventListener('DOMContentLoaded', async () => {
+  applyLang(currentLang);
+  try {
+    const s = sessionStorage.getItem('taxi_session');
+    if (s) {
+      showLoading(I18N[currentLang].loading);
+      const p = JSON.parse(s);
+      const pClean = String(p.phone || '').replace(/[^0-9]/g, '');
+      const [users, demandes] = await Promise.all([dbGetUsers(), dbGetDemandes()]);
+      hideLoading();
+      const v = users.find(x => String(x.phone || '').replace(/[^0-9]/g, '') === pClean && !x.blocked);
+      if (v) { currentUser = v; allUsers = users; allDemandes = demandes; sessionStorage.setItem('taxi_session', JSON.stringify(v)); enterApp(); }
+      else { sessionStorage.removeItem('taxi_session'); showAuthPage(); }
+    } else showAuthPage();
+  } catch(e) { console.error('Init error:', e); hideLoading(); showAuthPage(); }
+});
+</script>
+</body>
+</html>
